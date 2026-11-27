@@ -24,6 +24,7 @@ programa {
 		real valor_final = 0.0
 
   funcao adicionar_produto() {
+          limpa()
           escreva("--- CATÁLOGO DE PRODUTOS ---\n")
 					escreva("1. Camisa Esportiva (Estoque: ", estoque_prod1, ") - R$ ", preco_prod1, "\n")
 					escreva("2. Boné Casual      (Estoque: ", estoque_prod2, ") - R$ ", preco_prod2, "\n")
@@ -73,6 +74,7 @@ programa {
         }
 
   funcao  ver_carrinho(){
+          limpa()
 					escreva("--- MEU CARRINHO DE COMPRAS ---\n")
 					se (qtd_carrinho_prod1 == 0 e qtd_carrinho_prod2 == 0 e qtd_carrinho_prod3 == 0)
 					{
