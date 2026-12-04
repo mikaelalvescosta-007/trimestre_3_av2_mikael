@@ -188,7 +188,44 @@ programa {
 					
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
-				
+  }
+
+  funcao exibir_nota_fiscal() {
+		limpa()
+		escreva("========================================\n")
+		escreva("🧾 NOTA FISCAL - LOJA VIRTUAL 🧾\n")
+		escreva("========================================\n")
+		escreva("Itens comprados:\n")
+
+		se (qtd_carrinho_prod1 > 0) {
+			escreva("- ", qtd_carrinho_prod1, "x Camisa Esportiva = R$ ", (qtd_carrinho_prod1 * preco_prod1), "\n")
+		}
+		se (qtd_carrinho_prod2 > 0) {
+			escreva("- ", qtd_carrinho_prod2, "x Boné Casual = R$ ", (qtd_carrinho_prod2 * preco_prod2), "\n")
+		}
+		se (qtd_carrinho_prod3 > 0) {
+			escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida = R$ ", (qtd_carrinho_prod3 * preco_prod3), "\n")
+		}
+
+		escreva("----------------------------------------\n")
+		escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
+		escreva("Desconto aplicado: R$ ", valor_desconto, "\n")
+		escreva("Valor final a pagar: R$ ", valor_final, "\n")
+		escreva("========================================\n")
+		escreva("Obrigado por comprar conosco!\n")
+	
+  }
+  funcao  exibir_menu_principal(){
+
+      escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
+      escreva("------------------------------------\n")
+      escreva("MENU PRINCIPAL\n")
+      escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
+      escreva("2. Ver Meus Itens no Carrinho (READ)\n")
+      escreva("3. Alterar Quantidade no Carrinho (UPDATE)\n")
+      escreva("4. Remover Item do Carrinho (DELETE)\n")
+      escreva("0. Finalizar Compra e Ir ao Pagamento\n")
+      escreva("Escolha uma opção: \n")
   }
 	funcao inicio() {
 
@@ -196,6 +233,10 @@ programa {
     ver_carrinho()
     alterar_quantidade()
     remover_item()
+    exibir_nota_fiscal()
+    exibir_menu_principal()
+    
+    
 
 		// 1. LAÇO PRINCIPAL DO SISTEMA
 		enquanto (opcao_menu_principal != 0)
@@ -357,32 +398,8 @@ programa {
 			}
 
 			// 3. NOTA FISCAL DETALHADA
-			limpa()
-			escreva("========================================\n")
-			escreva("🧾 NOTA FISCAL - LOJA VIRTUAL 🧾\n")
-			escreva("========================================\n")
-			escreva("Itens comprados:\n")
-
-			se (qtd_carrinho_prod1 > 0) {
-				escreva("- ", qtd_carrinho_prod1, "x Camisa Esportiva = R$ ", (qtd_carrinho_prod1 * preco_prod1), "\n")
-			}
-			se (qtd_carrinho_prod2 > 0) {
-				escreva("- ", qtd_carrinho_prod2, "x Boné Casual = R$ ", (qtd_carrinho_prod2 * preco_prod2), "\n")
-			}
-			se (qtd_carrinho_prod3 > 0) {
-				escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida = R$ ", (qtd_carrinho_prod3 * preco_prod3), "\n")
-			}
-
-			escreva("----------------------------------------\n")
-			escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
-			escreva("Desconto aplicado: R$ ", valor_desconto, "\n")
-			escreva("Valor final a pagar: R$ ", valor_final, "\n")
-			escreva("========================================\n")
-			escreva("Obrigado por comprar conosco!\n")
-		}
-		senao
-		{
-			escreva("Carrinho vazio. Compra cancelada.\n")
-		}
+			
 	}
 }
+}
+
