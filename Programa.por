@@ -289,9 +289,7 @@ programa {
     exibir_nota_fiscal()
     exibir_menu_principal()
     exibir_menu_pagamento()
-
-    
-    
+    listar_itens_comprados()
 
 		// 1. LAÇO PRINCIPAL DO SISTEMA
 		enquanto (opcao_menu_principal != 0)
